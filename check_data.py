@@ -54,7 +54,16 @@ def coverage_report(products, usable):
 
 
 def print_table(ranked, top):
-    raw_order = sorted(ranked, key=lambda r: r["price"] + r["delivery_fee_used"])
+    # baseline = same ranking WITHOUT the rating adjustment (same mode, same unit)
+    def raw_value(r):
+        base = r["price"] + r["delivery_fee_used"]
+        if r["sort_value"] is None:
+            return (1, 0)                       # non-comparable sizes go last
+        if r["unit_price_comparable"] is None:  # total mode
+            return (0, base)
+        return (0, r["sort_value"] * base / r["effective_cost"])  # unit mode
+
+    raw_order = sorted(ranked, key=raw_value)
     raw_pos = {id(r): i + 1 for i, r in enumerate(raw_order)}
     head = (f"{'#':>2} {'raw#':>4}  {'title':<36} {'price':>7} {'rate':>5} {'revs':>6} "
             f"{'bayes':>5} {'adj':>7} {'fee':>6} {'cost':>8} {'unit':>8}  flags")
@@ -68,8 +77,8 @@ def print_table(ranked, top):
               f"{fmt(r['delivery_fee_used'], 0):>6} {fmt(r['effective_cost']):>8} "
               f"{fmt(r['sort_value']):>8}  {flags}")
     moved = sum(1 for i, r in enumerate(ranked, 1) if raw_pos[id(r)] != i)
-    print(f"\n{moved} of {len(ranked)} items sit in a different position than a pure "
-          "price + delivery ranking would give.")
+    print(f"\n{moved} of {len(ranked)} items sit in a different position than the same "
+          "ranking would give without the rating adjustment (raw# column).")
 
 
 def run_checks(ranked):
@@ -106,7 +115,7 @@ def run_checks(ranked):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("query")
-    ap.add_argument("--data", default="products.json")
+    ap.add_argument("--data", default="data/products.json")
     ap.add_argument("--mode", choices=["total", "unit"], default="total")
     ap.add_argument("--unit", choices=["g", "ml", "pcs"])
     ap.add_argument("--top", type=int, default=15)
