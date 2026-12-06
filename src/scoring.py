@@ -15,6 +15,10 @@ Ranking idea:
   4. Items whose Bayesian rating is below a price-dependent threshold go to the
      bottom, flagged "Too low rating".
   5. Sort by effective cost (lowest first), ties -> higher rating, then lower delivery.
+     Items from categories.py's search come with a relevance_tier (0 best, 1 "Related
+     item"); that is sorted before cost, but "Too low rating" items always stay last.
+  6. Optional: judge each item against its CATEGORY's average rating instead of the
+     global one (category_averages -> rank_items(category_c=...)).
 
 Unit-price mode only compares items inside ONE unit family (g, ml or pcs). Items in
 another unit, or with no parseable size, are placed after the comparable ones and
@@ -52,6 +56,10 @@ UNIT_NOTE = "Can't compare unit price"
 FALLBACK_FEE_PER_KG = 60      # Rs per 1000 g/ml
 FALLBACK_FEE_CAP = 150
 
+# per-category average rating: a category's own average is pulled toward the global
+# average by this many "pseudo reviews", so a category with few reviews isn't noisy
+CATEGORY_PRIOR_VOTES = 1000
+
 
 # ---------------- helpers ----------------
 def _positive(x):
@@ -68,6 +76,22 @@ def catalogue_average(items):
             votes += v
             weighted += r * v
     return weighted / votes if votes else DEFAULT_C
+
+
+def category_averages(items, global_c=None, prior_votes=CATEGORY_PRIOR_VOTES):
+    """Average rating per category, vote-weighted and pulled toward global_c by
+    `prior_votes` pseudo-reviews. Items need a "category" field (assign_categories).
+    Categories with no rated items are left out, so rank_items falls back to global_c."""
+    if global_c is None:
+        global_c = catalogue_average(items)
+    votes, weighted = {}, {}
+    for it in items:
+        cat, r, v = it.get("category"), it.get("rating"), it.get("review_count")
+        if cat and _positive(r) and _positive(v):
+            votes[cat] = votes.get(cat, 0) + v
+            weighted[cat] = weighted.get(cat, 0) + r * v
+    return {cat: (weighted[cat] + prior_votes * global_c) / (votes[cat] + prior_votes)
+            for cat in votes}
 
 
 def bayesian_rating(rating, review_count, c, m=M):
@@ -119,7 +143,7 @@ def _most_common_unit(parsed_list):
 
 
 # ---------------- main entry point ----------------
-def rank_items(items, mode="total", c=None, parse=None, unit=None):
+def rank_items(items, mode="total", c=None, parse=None, unit=None, category_c=None):
     """Return new dicts (inputs are not modified), best first.
 
     mode="total": rank by adjusted price + delivery (works for every item, any size).
@@ -130,10 +154,14 @@ def rank_items(items, mode="total", c=None, parse=None, unit=None):
                   unit price".
     c: catalogue average rating. Pass catalogue_average(all_items); if None it is
        computed from `items`, which is less reliable for small result sets.
+    category_c: optional dict {category: average rating} from category_averages().
+       An item is judged against its own category's average; items whose category is
+       missing from the dict (or None) fall back to c.
 
-    Extra fields on each returned item: bayes_rating, rating_adjustment,
-    delivery_fee_used, effective_cost, sort_value, unit, compared_unit,
-    unit_price_comparable, too_low_rating, label, note.
+    Extra fields on each returned item: c_used, relevance_tier, bayes_rating,
+    rating_adjustment, delivery_fee_used, effective_cost, sort_value, unit,
+    compared_unit, unit_price_comparable, too_low_rating, label, note.
+    Sort order: too_low_rating last, then relevance_tier (default 0), then cost.
     """
     if mode not in ("total", "unit"):
         raise ValueError("mode must be 'total' or 'unit'")
@@ -154,8 +182,9 @@ def rank_items(items, mode="total", c=None, parse=None, unit=None):
         price = item["price"]
         amount, item_unit = parsed if parsed else (None, None)
 
-        bayes = bayesian_rating(item.get("rating"), item.get("review_count"), c)
-        adj = rating_adjustment(price, bayes, c)
+        c_item = category_c.get(item.get("category"), c) if category_c else c
+        bayes = bayesian_rating(item.get("rating"), item.get("review_count"), c_item)
+        adj = rating_adjustment(price, bayes, c_item)
         # a size-based delivery estimate only makes sense for g/ml, not piece counts
         fee = delivery_fee(item, amount if item_unit in ("g", "ml") else None)
         total = price - adj + fee
@@ -172,6 +201,8 @@ def rank_items(items, mode="total", c=None, parse=None, unit=None):
         too_low = bayes < min_acceptable_rating(price)
         out = dict(item)
         out.update(
+            c_used=c_item,
+            relevance_tier=item.get("relevance_tier", 0),
             bayes_rating=bayes,
             rating_adjustment=adj,
             delivery_fee_used=fee,
@@ -188,6 +219,7 @@ def rank_items(items, mode="total", c=None, parse=None, unit=None):
 
     ranked.sort(key=lambda r: (
         r["too_low_rating"],                 # low-rated tier goes last
+        r["relevance_tier"],                 # then closest matches first
         r["sort_value"] is None,             # non-comparable sizes after comparable (unit mode)
         r["sort_value"] if r["sort_value"] is not None else 0,
         -r["bayes_rating"],                  # tie-break: better rating

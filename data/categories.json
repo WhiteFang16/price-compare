@@ -1,0 +1,229 @@
+{
+  "ignore_phrases": [
+    "zero sugar",
+    "sugar free",
+    "sugar-free",
+    "no sugar",
+    "no added sugar",
+    "low sugar",
+    "oil free",
+    "oil-free",
+    "salt free"
+  ],
+  "categories": [
+    {
+      "name": "Milk",
+      "keywords": [
+        "milk"
+      ]
+    },
+    {
+      "name": "Milk powder",
+      "keywords": [
+        "milk powder"
+      ]
+    },
+    {
+      "name": "Condensed milk",
+      "keywords": [
+        "condensed milk"
+      ]
+    },
+    {
+      "name": "Plant milk",
+      "keywords": [
+        "almond milk",
+        "soy milk",
+        "soya milk",
+        "oat milk",
+        "coconut milk"
+      ]
+    },
+    {
+      "name": "Curd",
+      "keywords": [
+        "curd",
+        "dahi",
+        "yogurt",
+        "yoghurt"
+      ]
+    },
+    {
+      "name": "Butter",
+      "keywords": [
+        "butter"
+      ]
+    },
+    {
+      "name": "Spreads",
+      "keywords": [
+        "peanut butter",
+        "chocolate spread",
+        "jam"
+      ]
+    },
+    {
+      "name": "Ghee",
+      "keywords": [
+        "ghee"
+      ]
+    },
+    {
+      "name": "Paneer",
+      "keywords": [
+        "paneer"
+      ]
+    },
+    {
+      "name": "Cheese",
+      "keywords": [
+        "cheese"
+      ]
+    },
+    {
+      "name": "Eggs",
+      "keywords": [
+        "egg"
+      ]
+    },
+    {
+      "name": "Bread",
+      "keywords": [
+        "bread",
+        "bun",
+        "pav"
+      ]
+    },
+    {
+      "name": "Atta",
+      "keywords": [
+        "atta",
+        "wheat flour"
+      ]
+    },
+    {
+      "name": "Rice",
+      "keywords": [
+        "rice",
+        "basmati"
+      ]
+    },
+    {
+      "name": "Dal",
+      "keywords": [
+        "dal",
+        "toor",
+        "moong",
+        "masoor",
+        "urad",
+        "lentil"
+      ]
+    },
+    {
+      "name": "Sugar",
+      "keywords": [
+        "sugar"
+      ]
+    },
+    {
+      "name": "Salt",
+      "keywords": [
+        "salt"
+      ]
+    },
+    {
+      "name": "Cooking oil",
+      "keywords": [
+        "oil"
+      ]
+    },
+    {
+      "name": "Spices",
+      "keywords": [
+        "masala",
+        "turmeric",
+        "haldi",
+        "chilli powder",
+        "chili powder",
+        "jeera",
+        "cumin",
+        "coriander powder",
+        "pepper"
+      ]
+    },
+    {
+      "name": "Biscuits",
+      "keywords": [
+        "biscuit",
+        "cookie"
+      ]
+    },
+    {
+      "name": "Noodles and pasta",
+      "keywords": [
+        "noodle",
+        "pasta",
+        "macaroni",
+        "vermicelli"
+      ]
+    },
+    {
+      "name": "Chips and namkeen",
+      "keywords": [
+        "chips",
+        "namkeen",
+        "bhujia",
+        "kurkure"
+      ]
+    },
+    {
+      "name": "Chocolate",
+      "keywords": [
+        "chocolate",
+        "cadbury dairy milk"
+      ]
+    },
+    {
+      "name": "Soft drinks",
+      "keywords": [
+        "soft drink",
+        "cola",
+        "coca-cola",
+        "coca cola",
+        "coke",
+        "pepsi",
+        "sprite",
+        "thums up",
+        "fanta",
+        "limca",
+        "mountain dew",
+        "7up"
+      ]
+    },
+    {
+      "name": "Juice",
+      "keywords": [
+        "juice"
+      ]
+    },
+    {
+      "name": "Drinking water",
+      "keywords": [
+        "drinking water",
+        "mineral water"
+      ]
+    },
+    {
+      "name": "Tea",
+      "keywords": [
+        "tea"
+      ]
+    },
+    {
+      "name": "Coffee",
+      "keywords": [
+        "coffee"
+      ]
+    }
+  ]
+}
