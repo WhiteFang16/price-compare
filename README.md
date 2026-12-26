@@ -15,7 +15,7 @@ python -m streamlit run app.py
 ```
 ```
 
-Needs Python 3.13 and no extra packages.
+Needs Python 3.13
 
 ```text
 python demo.py milk
