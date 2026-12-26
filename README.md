@@ -93,6 +93,7 @@ Published studies agree that both star ratings and review counts affect choices.
 
 ## Project layout
 
+
 | Path | Contents |
 |---|---|
 | `demo.py` | Search and rank the sample products |
