@@ -92,7 +92,7 @@ Future work: more responses, especially on expensive items.
 Published studies agree that both star ratings and review counts affect choices. They do not validate my specific constants, which I checked against a small survey of my own. Unlike projects that rank by rating confidence alone, mine also weighs price.
 
 ## Project layout
-
+| `app.py` | The web page |
 | Path | Contents |
 |---|---|
 | `demo.py` | Search and rank the sample products |
