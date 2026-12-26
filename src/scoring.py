@@ -24,8 +24,10 @@ Unit-price mode only compares items inside ONE unit family (g, ml or pcs). Items
 another unit, or with no parseable size, are placed after the comparable ones and
 flagged "Can't compare unit price". Mass and volume are never converted into each other.
 """
+import json
 import math
 from collections import Counter
+from pathlib import Path
 
 # ---------------- tunable constants ----------------
 DEFAULT_C = 4.0               # catalogue average if there is no rating data at all
@@ -59,6 +61,21 @@ FALLBACK_FEE_CAP = 150
 # per-category average rating: a category's own average is pulled toward the global
 # average by this many "pseudo reviews", so a category with few reviews isn't noisy
 CATEGORY_PRIOR_VOTES = 1000
+
+# ---------------- three rankers ----------------
+# "original": the constants above, set by hand before any survey data. Never edited.
+# "tuned":    the same formula with M, K_MIN, K_MAX and the unrated handling refitted on
+#             survey data (tools/tune_formula.py writes data/tuned_formula.json).
+# "learned":  the 6 weights from tools/train_ranker.py (data/learned_ranker.json).
+RANKERS = ("original", "tuned", "learned")
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+TUNED_PATH = DATA_DIR / "tuned_formula.json"
+LEARNED_PATH = DATA_DIR / "learned_ranker.json"
+AVERAGE_RATING = 4.0          # stand-in for a missing rating in the learned model
+
+# The tunable constants as one dict. UNRATED_OFFSET: an unrated item is treated as
+# "catalogue average + offset" stars (0 = exactly average, as in the original).
+ORIGINAL_PARAMS = {"M": M, "K_MIN": K_MIN, "K_MAX": K_MAX, "UNRATED_OFFSET": 0.0}
 
 
 # ---------------- helpers ----------------
@@ -94,25 +111,29 @@ def category_averages(items, global_c=None, prior_votes=CATEGORY_PRIOR_VOTES):
             for cat in votes}
 
 
-def bayesian_rating(rating, review_count, c, m=M):
-    """(v*R + m*C) / (v + m). With no rating or no reviews this is exactly C."""
+def bayesian_rating(rating, review_count, c, m=M, params=None):
+    """(v*R + m*C) / (v + m). With no rating or no reviews this is exactly C
+    (or C + params["UNRATED_OFFSET"] when a tuned params dict is given)."""
+    if params:
+        m = params["M"]
     if not _positive(rating) or not _positive(review_count):
-        return c
+        return c + (params["UNRATED_OFFSET"] if params else 0.0)
     return (review_count * rating + m * c) / (review_count + m)
 
 
-def k_percent(price):
+def k_percent(price, params=None):
     """Value of a 0.1 rating step as a % of price: ~1 for cheap, up to ~6 for expensive."""
+    k_min, k_max = (params["K_MIN"], params["K_MAX"]) if params else (K_MIN, K_MAX)
     if price <= 0:
-        return K_MIN
+        return k_min
     z = (math.log(price) - math.log(K_MID_PRICE)) / K_WIDTH
-    return K_MIN + (K_MAX - K_MIN) / (1 + math.exp(-z))
+    return k_min + (k_max - k_min) / (1 + math.exp(-z))
 
 
-def rating_adjustment(price, bayes, c):
+def rating_adjustment(price, bayes, c, params=None):
     """Rupee value of the rating. Positive = discount, negative = surcharge."""
     steps = (bayes - c) / STEP
-    per_step = max(price * k_percent(price) / 100, MIN_RUPEES_PER_STEP)
+    per_step = max(price * k_percent(price, params) / 100, MIN_RUPEES_PER_STEP)
     adj = steps * per_step
     if adj > 0:
         return min(adj, MAX_BONUS_PCT * price, MAX_ADJUST_RUPEES)
@@ -136,6 +157,56 @@ def delivery_fee(item, amount=None):
     return min(amount / 1000 * FALLBACK_FEE_PER_KG, FALLBACK_FEE_CAP)
 
 
+def load_tuned_params(path=TUNED_PATH):
+    """The tuned constants written by tools/tune_formula.py."""
+    if not Path(path).exists():
+        raise FileNotFoundError(f"{path} not found: run tools/tune_formula.py first")
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    return {k: data["params"][k] for k in ORIGINAL_PARAMS}
+
+
+def load_learned_weights(path=LEARNED_PATH):
+    """The 6 weights written by tools/train_ranker.py --out."""
+    if not Path(path).exists():
+        raise FileNotFoundError(f"{path} not found: run tools/train_ranker.py --out first")
+    return json.loads(Path(path).read_text(encoding="utf-8"))["weights"]
+
+
+def pair_features(a, b):
+    """Numbers describing 'B compared with A' (same 6 as tools/train_ranker.py).
+    a and b are dicts with total (price + delivery), rating (or None) and reviews."""
+    stars = lambda p: AVERAGE_RATING if p["rating"] is None else p["rating"]
+    below = lambda p: 0.0 if p["rating"] is None else min(p["rating"] - 3, 0)
+    mean_ln_price = math.log(math.sqrt(a["total"] * b["total"]) / 100)
+    gap = stars(b) - stars(a)
+    return [
+        math.log(b["total"] / a["total"]),
+        gap,
+        gap * mean_ln_price,
+        math.log1p(b["reviews"]) - math.log1p(a["reviews"]),
+        (b["rating"] is None) - (a["rating"] is None),
+        below(b) - below(a),
+    ]
+
+
+def learned_scores(entries, weights):
+    """entries: list of dicts with total, rating, reviews. Score of an item = the average
+    chance that a shopper picks it over each OTHER item in the list (0..1, higher = better).
+    The model is pairwise, so this is what turns it into a ranking."""
+    n = len(entries)
+    if n < 2:
+        return [0.5] * n
+    scores = []
+    for i, me in enumerate(entries):
+        wins = 0.0
+        for j, other in enumerate(entries):
+            if i != j:
+                z = sum(w * x for w, x in zip(weights, pair_features(other, me)))   # me = the "B" side
+                wins += 1 / (1 + math.exp(-max(min(z, 35), -35)))
+        scores.append(wins / (n - 1))
+    return scores
+
+
 def _most_common_unit(parsed_list):
     """Unit shared by most parseable items. Ties go to the unit seen first."""
     counts = Counter(p[1] for p in parsed_list if p and p[0] and p[0] > 0)
@@ -143,7 +214,8 @@ def _most_common_unit(parsed_list):
 
 
 # ---------------- main entry point ----------------
-def rank_items(items, mode="total", c=None, parse=None, unit=None, category_c=None):
+def rank_items(items, mode="total", c=None, parse=None, unit=None, category_c=None,
+               ranker="original", params=None, weights=None):
     """Return new dicts (inputs are not modified), best first.
 
     mode="total": rank by adjusted price + delivery (works for every item, any size).
@@ -158,6 +230,13 @@ def rank_items(items, mode="total", c=None, parse=None, unit=None, category_c=No
        An item is judged against its own category's average; items whose category is
        missing from the dict (or None) fall back to c.
 
+    ranker: "original" (default, the hand-set constants), "tuned" (same formula, constants
+       refitted on survey data) or "learned" (6 weights learned from survey answers; each item
+       is scored by how often it would be picked over the others in the list; mode="total"
+       only). params / weights override the files for "tuned" / "learned" (used in tests).
+       For "learned", effective_cost is still the ORIGINAL formula's number (for display);
+       the order follows learned_score instead.
+
     Extra fields on each returned item: c_used, relevance_tier, bayes_rating,
     rating_adjustment, delivery_fee_used, effective_cost, sort_value, unit,
     compared_unit, unit_price_comparable, too_low_rating, label, note.
@@ -169,6 +248,16 @@ def rank_items(items, mode="total", c=None, parse=None, unit=None, category_c=No
         raise ValueError("mode='unit' needs parse=parse_quantity")
     if unit is not None and unit not in PER_UNIT:
         raise ValueError(f"unit must be one of {sorted(PER_UNIT)}")
+    if ranker not in RANKERS:
+        raise ValueError(f"ranker must be one of {RANKERS}")
+    if ranker == "learned" and mode != "total":
+        raise ValueError("ranker='learned' only supports mode='total'")
+    if ranker == "tuned" and params is None:
+        params = load_tuned_params()
+    if ranker != "tuned":
+        params = None                      # "original" and "learned" use the hand-set constants
+    if ranker == "learned" and weights is None:
+        weights = load_learned_weights()
     if c is None:
         c = catalogue_average(items)
 
@@ -183,8 +272,8 @@ def rank_items(items, mode="total", c=None, parse=None, unit=None, category_c=No
         amount, item_unit = parsed if parsed else (None, None)
 
         c_item = category_c.get(item.get("category"), c) if category_c else c
-        bayes = bayesian_rating(item.get("rating"), item.get("review_count"), c_item)
-        adj = rating_adjustment(price, bayes, c_item)
+        bayes = bayesian_rating(item.get("rating"), item.get("review_count"), c_item, params=params)
+        adj = rating_adjustment(price, bayes, c_item, params)
         # a size-based delivery estimate only makes sense for g/ml, not piece counts
         fee = delivery_fee(item, amount if item_unit in ("g", "ml") else None)
         total = price - adj + fee
@@ -198,9 +287,13 @@ def rank_items(items, mode="total", c=None, parse=None, unit=None, category_c=No
         elif comparable:
             sort_value = total / amount * PER_UNIT[item_unit]
 
-        too_low = bayes < min_acceptable_rating(price)
+        # an unrated item is never "too low rated": its stand-in rating (tuned: below average)
+        # is a penalty on cost, not a verdict that the product is bad
+        rated = _positive(item.get("rating")) and _positive(item.get("review_count"))
+        too_low = (bayes if rated else c_item) < min_acceptable_rating(price)
         out = dict(item)
         out.update(
+            ranker=ranker,
             c_used=c_item,
             relevance_tier=item.get("relevance_tier", 0),
             bayes_rating=bayes,
@@ -217,6 +310,12 @@ def rank_items(items, mode="total", c=None, parse=None, unit=None, category_c=No
         )
         ranked.append(out)
 
+    if ranker == "learned":
+        entries = [{"total": r["price"] + r["delivery_fee_used"], "rating": r.get("rating"),
+                    "reviews": r.get("review_count") or 0} for r in ranked]
+        for r, s in zip(ranked, learned_scores(entries, weights)):
+            r["learned_score"] = s
+            r["sort_value"] = -s           # lower sort_value = better, like a cost
     ranked.sort(key=lambda r: (
         r["too_low_rating"],                 # low-rated tier goes last
         r["relevance_tier"],                 # then closest matches first

@@ -1,0 +1,1726 @@
+{
+ "pairs": {
+  "P001": {
+   "set": 1,
+   "type": "unrated",
+   "a": {
+    "price": 69,
+    "delivery": 20,
+    "rating": 3.8,
+    "reviews": 2071
+   },
+   "b": {
+    "price": 56,
+    "delivery": 20,
+    "rating": null,
+    "reviews": 0
+   },
+   "control": false,
+   "expected": null,
+   "tier": 0,
+   "repeat_of": null
+  },
+  "P002": {
+   "set": 1,
+   "type": "stars",
+   "a": {
+    "price": 180,
+    "delivery": 40,
+    "rating": 3.6,
+    "reviews": 111
+   },
+   "b": {
+    "price": 245,
+    "delivery": 40,
+    "rating": 4.0,
+    "reviews": 286
+   },
+   "control": false,
+   "expected": null,
+   "tier": 1,
+   "repeat_of": null
+  },
+  "P003": {
+   "set": 1,
+   "type": "stars",
+   "a": {
+    "price": 82,
+    "delivery": 0,
+    "rating": 3.8,
+    "reviews": 1815
+   },
+   "b": {
+    "price": 97,
+    "delivery": 0,
+    "rating": 4.4,
+    "reviews": 2639
+   },
+   "control": false,
+   "expected": null,
+   "tier": 0,
+   "repeat_of": null
+  },
+  "P004": {
+   "set": 1,
+   "type": "reviews",
+   "a": {
+    "price": 4600,
+    "delivery": 0,
+    "rating": 4.6,
+    "reviews": 23
+   },
+   "b": {
+    "price": 3950,
+    "delivery": 0,
+    "rating": 3.9,
+    "reviews": 5171
+   },
+   "control": false,
+   "expected": null,
+   "tier": 4,
+   "repeat_of": null
+  },
+  "P005": {
+   "set": 1,
+   "type": "stars",
+   "a": {
+    "price": 8000,
+    "delivery": 0,
+    "rating": 4.0,
+    "reviews": 7075
+   },
+   "b": {
+    "price": 6000,
+    "delivery": 0,
+    "rating": 3.3,
+    "reviews": 7553
+   },
+   "control": false,
+   "expected": null,
+   "tier": 5,
+   "repeat_of": null
+  },
+  "P006": {
+   "set": 1,
+   "type": "reviews",
+   "a": {
+    "price": 1025,
+    "delivery": 0,
+    "rating": 3.6,
+    "reviews": 2360
+   },
+   "b": {
+    "price": 1225,
+    "delivery": 0,
+    "rating": 4.2,
+    "reviews": 33
+   },
+   "control": false,
+   "expected": null,
+   "tier": 3,
+   "repeat_of": null
+  },
+  "P007": {
+   "set": 1,
+   "type": "stars",
+   "a": {
+    "price": 9700,
+    "delivery": 0,
+    "rating": 3.8,
+    "reviews": 1448
+   },
+   "b": {
+    "price": 10700,
+    "delivery": 0,
+    "rating": 4.2,
+    "reviews": 1559
+   },
+   "control": false,
+   "expected": null,
+   "tier": 5,
+   "repeat_of": null
+  },
+  "P008": {
+   "set": 1,
+   "type": "control",
+   "a": {
+    "price": 1200,
+    "delivery": 0,
+    "rating": 4.2,
+    "reviews": 1638
+   },
+   "b": {
+    "price": 735,
+    "delivery": 0,
+    "rating": 4.2,
+    "reviews": 1638
+   },
+   "control": true,
+   "expected": "b",
+   "tier": null,
+   "repeat_of": null
+  },
+  "P009": {
+   "set": 1,
+   "type": "unrated",
+   "a": {
+    "price": 56,
+    "delivery": 20,
+    "rating": null,
+    "reviews": 0
+   },
+   "b": {
+    "price": 69,
+    "delivery": 20,
+    "rating": 3.8,
+    "reviews": 2071
+   },
+   "control": false,
+   "expected": null,
+   "tier": 0,
+   "repeat_of": "P001"
+  },
+  "P010": {
+   "set": 1,
+   "type": "low",
+   "a": {
+    "price": 550,
+    "delivery": 0,
+    "rating": 2.7,
+    "reviews": 114
+   },
+   "b": {
+    "price": 625,
+    "delivery": 0,
+    "rating": 3.3,
+    "reviews": 245
+   },
+   "control": false,
+   "expected": null,
+   "tier": 2,
+   "repeat_of": null
+  },
+  "P011": {
+   "set": 2,
+   "type": "stars",
+   "a": {
+    "price": 9500,
+    "delivery": 0,
+    "rating": 4.0,
+    "reviews": 1037
+   },
+   "b": {
+    "price": 7000,
+    "delivery": 0,
+    "rating": 3.1,
+    "reviews": 129
+   },
+   "control": false,
+   "expected": null,
+   "tier": 5,
+   "repeat_of": null
+  },
+  "P012": {
+   "set": 2,
+   "type": "unrated",
+   "a": {
+    "price": 8400,
+    "delivery": 0,
+    "rating": null,
+    "reviews": 0
+   },
+   "b": {
+    "price": 10400,
+    "delivery": 0,
+    "rating": 4.0,
+    "reviews": 1996
+   },
+   "control": false,
+   "expected": null,
+   "tier": 5,
+   "repeat_of": null
+  },
+  "P013": {
+   "set": 2,
+   "type": "reviews",
+   "a": {
+    "price": 215,
+    "delivery": 0,
+    "rating": 4.4,
+    "reviews": 2467
+   },
+   "b": {
+    "price": 185,
+    "delivery": 0,
+    "rating": 4.8,
+    "reviews": 30
+   },
+   "control": false,
+   "expected": null,
+   "tier": 1,
+   "repeat_of": null
+  },
+  "P014": {
+   "set": 2,
+   "type": "low",
+   "a": {
+    "price": 585,
+    "delivery": 0,
+    "rating": 2.3,
+    "reviews": 2140
+   },
+   "b": {
+    "price": 700,
+    "delivery": 0,
+    "rating": 2.7,
+    "reviews": 922
+   },
+   "control": false,
+   "expected": null,
+   "tier": 2,
+   "repeat_of": null
+  },
+  "P015": {
+   "set": 2,
+   "type": "stars",
+   "a": {
+    "price": 1875,
+    "delivery": 0,
+    "rating": 3.6,
+    "reviews": 529
+   },
+   "b": {
+    "price": 3325,
+    "delivery": 0,
+    "rating": 4.3,
+    "reviews": 4269
+   },
+   "control": false,
+   "expected": null,
+   "tier": 4,
+   "repeat_of": null
+  },
+  "P016": {
+   "set": 2,
+   "type": "reviews",
+   "a": {
+    "price": 70,
+    "delivery": 0,
+    "rating": 3.8,
+    "reviews": 1965
+   },
+   "b": {
+    "price": 79,
+    "delivery": 0,
+    "rating": 4.5,
+    "reviews": 9
+   },
+   "control": false,
+   "expected": null,
+   "tier": 0,
+   "repeat_of": null
+  },
+  "P017": {
+   "set": 2,
+   "type": "stars",
+   "a": {
+    "price": 58,
+    "delivery": 20,
+    "rating": 4.0,
+    "reviews": 5546
+   },
+   "b": {
+    "price": 36,
+    "delivery": 20,
+    "rating": 3.2,
+    "reviews": 1023
+   },
+   "control": false,
+   "expected": null,
+   "tier": 0,
+   "repeat_of": null
+  },
+  "P018": {
+   "set": 2,
+   "type": "control",
+   "a": {
+    "price": 2200,
+    "delivery": 0,
+    "rating": 4.2,
+    "reviews": 2283
+   },
+   "b": {
+    "price": 3325,
+    "delivery": 0,
+    "rating": 3.1,
+    "reviews": 731
+   },
+   "control": true,
+   "expected": "a",
+   "tier": null,
+   "repeat_of": null
+  },
+  "P019": {
+   "set": 2,
+   "type": "stars",
+   "a": {
+    "price": 7000,
+    "delivery": 0,
+    "rating": 3.1,
+    "reviews": 129
+   },
+   "b": {
+    "price": 9500,
+    "delivery": 0,
+    "rating": 4.0,
+    "reviews": 1037
+   },
+   "control": false,
+   "expected": null,
+   "tier": 5,
+   "repeat_of": "P011"
+  },
+  "P020": {
+   "set": 2,
+   "type": "stars",
+   "a": {
+    "price": 1750,
+    "delivery": 0,
+    "rating": 3.5,
+    "reviews": 304
+   },
+   "b": {
+    "price": 2425,
+    "delivery": 0,
+    "rating": 4.2,
+    "reviews": 2760
+   },
+   "control": false,
+   "expected": null,
+   "tier": 3,
+   "repeat_of": null
+  },
+  "P021": {
+   "set": 3,
+   "type": "reviews",
+   "a": {
+    "price": 2650,
+    "delivery": 0,
+    "rating": 4.4,
+    "reviews": 1615
+   },
+   "b": {
+    "price": 2975,
+    "delivery": 0,
+    "rating": 5.0,
+    "reviews": 30
+   },
+   "control": false,
+   "expected": null,
+   "tier": 3,
+   "repeat_of": null
+  },
+  "P022": {
+   "set": 3,
+   "type": "unrated",
+   "a": {
+    "price": 7000,
+    "delivery": 0,
+    "rating": null,
+    "reviews": 0
+   },
+   "b": {
+    "price": 8700,
+    "delivery": 0,
+    "rating": 4.6,
+    "reviews": 5383
+   },
+   "control": false,
+   "expected": null,
+   "tier": 5,
+   "repeat_of": null
+  },
+  "P023": {
+   "set": 3,
+   "type": "low",
+   "a": {
+    "price": 71,
+    "delivery": 0,
+    "rating": 2.3,
+    "reviews": 1076
+   },
+   "b": {
+    "price": 93,
+    "delivery": 0,
+    "rating": 3.0,
+    "reviews": 739
+   },
+   "control": false,
+   "expected": null,
+   "tier": 0,
+   "repeat_of": null
+  },
+  "P024": {
+   "set": 3,
+   "type": "control",
+   "a": {
+    "price": 22700,
+    "delivery": 0,
+    "rating": 4.7,
+    "reviews": 1035
+   },
+   "b": {
+    "price": 13500,
+    "delivery": 0,
+    "rating": 4.7,
+    "reviews": 1035
+   },
+   "control": true,
+   "expected": "b",
+   "tier": null,
+   "repeat_of": null
+  },
+  "P025": {
+   "set": 3,
+   "type": "stars",
+   "a": {
+    "price": 87,
+    "delivery": 40,
+    "rating": 3.9,
+    "reviews": 1856
+   },
+   "b": {
+    "price": 100,
+    "delivery": 40,
+    "rating": 4.6,
+    "reviews": 110
+   },
+   "control": false,
+   "expected": null,
+   "tier": 1,
+   "repeat_of": null
+  },
+  "P026": {
+   "set": 3,
+   "type": "stars",
+   "a": {
+    "price": 6800,
+    "delivery": 0,
+    "rating": 4.1,
+    "reviews": 119
+   },
+   "b": {
+    "price": 8600,
+    "delivery": 0,
+    "rating": 4.6,
+    "reviews": 107
+   },
+   "control": false,
+   "expected": null,
+   "tier": 5,
+   "repeat_of": null
+  },
+  "P027": {
+   "set": 3,
+   "type": "stars",
+   "a": {
+    "price": 3000,
+    "delivery": 0,
+    "rating": 3.6,
+    "reviews": 4065
+   },
+   "b": {
+    "price": 3875,
+    "delivery": 0,
+    "rating": 4.2,
+    "reviews": 5781
+   },
+   "control": false,
+   "expected": null,
+   "tier": 4,
+   "repeat_of": null
+  },
+  "P028": {
+   "set": 3,
+   "type": "reviews",
+   "a": {
+    "price": 100,
+    "delivery": 20,
+    "rating": 3.6,
+    "reviews": 1477
+   },
+   "b": {
+    "price": 125,
+    "delivery": 20,
+    "rating": 4.4,
+    "reviews": 31
+   },
+   "control": false,
+   "expected": null,
+   "tier": 0,
+   "repeat_of": null
+  },
+  "P029": {
+   "set": 3,
+   "type": "stars",
+   "a": {
+    "price": 215,
+    "delivery": 40,
+    "rating": 3.0,
+    "reviews": 502
+   },
+   "b": {
+    "price": 315,
+    "delivery": 40,
+    "rating": 3.6,
+    "reviews": 149
+   },
+   "control": false,
+   "expected": null,
+   "tier": 2,
+   "repeat_of": null
+  },
+  "P030": {
+   "set": 3,
+   "type": "stars",
+   "a": {
+    "price": 100,
+    "delivery": 40,
+    "rating": 4.6,
+    "reviews": 110
+   },
+   "b": {
+    "price": 87,
+    "delivery": 40,
+    "rating": 3.9,
+    "reviews": 1856
+   },
+   "control": false,
+   "expected": null,
+   "tier": 1,
+   "repeat_of": "P025"
+  },
+  "P031": {
+   "set": 4,
+   "type": "stars",
+   "a": {
+    "price": 12700,
+    "delivery": 0,
+    "rating": 3.6,
+    "reviews": 408
+   },
+   "b": {
+    "price": 10200,
+    "delivery": 0,
+    "rating": 3.0,
+    "reviews": 931
+   },
+   "control": false,
+   "expected": null,
+   "tier": 5,
+   "repeat_of": null
+  },
+  "P032": {
+   "set": 4,
+   "type": "reviews",
+   "a": {
+    "price": 1675,
+    "delivery": 0,
+    "rating": 3.9,
+    "reviews": 694
+   },
+   "b": {
+    "price": 2075,
+    "delivery": 0,
+    "rating": 4.5,
+    "reviews": 13
+   },
+   "control": false,
+   "expected": null,
+   "tier": 3,
+   "repeat_of": null
+  },
+  "P033": {
+   "set": 4,
+   "type": "control",
+   "a": {
+    "price": 4850,
+    "delivery": 0,
+    "rating": 4.4,
+    "reviews": 4006
+   },
+   "b": {
+    "price": 7200,
+    "delivery": 0,
+    "rating": 3.3,
+    "reviews": 770
+   },
+   "control": true,
+   "expected": "a",
+   "tier": null,
+   "repeat_of": null
+  },
+  "P034": {
+   "set": 4,
+   "type": "reviews",
+   "a": {
+    "price": 860,
+    "delivery": 0,
+    "rating": 4.3,
+    "reviews": 2665
+   },
+   "b": {
+    "price": 1075,
+    "delivery": 0,
+    "rating": 4.7,
+    "reviews": 31
+   },
+   "control": false,
+   "expected": null,
+   "tier": 2,
+   "repeat_of": null
+  },
+  "P035": {
+   "set": 4,
+   "type": "low",
+   "a": {
+    "price": 4050,
+    "delivery": 0,
+    "rating": 3.1,
+    "reviews": 545
+   },
+   "b": {
+    "price": 3550,
+    "delivery": 0,
+    "rating": 2.4,
+    "reviews": 4562
+   },
+   "control": false,
+   "expected": null,
+   "tier": 4,
+   "repeat_of": null
+  },
+  "P036": {
+   "set": 4,
+   "type": "stars",
+   "a": {
+    "price": 120,
+    "delivery": 0,
+    "rating": 3.8,
+    "reviews": 1894
+   },
+   "b": {
+    "price": 95,
+    "delivery": 0,
+    "rating": 3.4,
+    "reviews": 375
+   },
+   "control": false,
+   "expected": null,
+   "tier": 1,
+   "repeat_of": null
+  },
+  "P037": {
+   "set": 4,
+   "type": "unrated",
+   "a": {
+    "price": 79,
+    "delivery": 40,
+    "rating": 4.0,
+    "reviews": 2024
+   },
+   "b": {
+    "price": 60,
+    "delivery": 40,
+    "rating": null,
+    "reviews": 0
+   },
+   "control": false,
+   "expected": null,
+   "tier": 0,
+   "repeat_of": null
+  },
+  "P038": {
+   "set": 4,
+   "type": "stars",
+   "a": {
+    "price": 7400,
+    "delivery": 0,
+    "rating": 4.9,
+    "reviews": 144
+   },
+   "b": {
+    "price": 6600,
+    "delivery": 0,
+    "rating": 4.4,
+    "reviews": 237
+   },
+   "control": false,
+   "expected": null,
+   "tier": 5,
+   "repeat_of": null
+  },
+  "P039": {
+   "set": 4,
+   "type": "stars",
+   "a": {
+    "price": 44,
+    "delivery": 20,
+    "rating": 4.3,
+    "reviews": 899
+   },
+   "b": {
+    "price": 34,
+    "delivery": 20,
+    "rating": 3.8,
+    "reviews": 2405
+   },
+   "control": false,
+   "expected": null,
+   "tier": 0,
+   "repeat_of": null
+  },
+  "P040": {
+   "set": 4,
+   "type": "reviews",
+   "a": {
+    "price": 2075,
+    "delivery": 0,
+    "rating": 4.5,
+    "reviews": 13
+   },
+   "b": {
+    "price": 1675,
+    "delivery": 0,
+    "rating": 3.9,
+    "reviews": 694
+   },
+   "control": false,
+   "expected": null,
+   "tier": 3,
+   "repeat_of": "P032"
+  },
+  "P041": {
+   "set": 5,
+   "type": "unrated",
+   "a": {
+    "price": 7400,
+    "delivery": 0,
+    "rating": null,
+    "reviews": 0
+   },
+   "b": {
+    "price": 8500,
+    "delivery": 0,
+    "rating": 4.7,
+    "reviews": 3313
+   },
+   "control": false,
+   "expected": null,
+   "tier": 5,
+   "repeat_of": null
+  },
+  "P042": {
+   "set": 5,
+   "type": "reviews",
+   "a": {
+    "price": 3675,
+    "delivery": 0,
+    "rating": 3.9,
+    "reviews": 13
+   },
+   "b": {
+    "price": 3250,
+    "delivery": 0,
+    "rating": 3.7,
+    "reviews": 815
+   },
+   "control": false,
+   "expected": null,
+   "tier": 4,
+   "repeat_of": null
+  },
+  "P043": {
+   "set": 5,
+   "type": "stars",
+   "a": {
+    "price": 45,
+    "delivery": 20,
+    "rating": 2.7,
+    "reviews": 103
+   },
+   "b": {
+    "price": 78,
+    "delivery": 0,
+    "rating": 3.4,
+    "reviews": 4370
+   },
+   "control": false,
+   "expected": null,
+   "tier": 0,
+   "repeat_of": null
+  },
+  "P044": {
+   "set": 5,
+   "type": "reviews",
+   "a": {
+    "price": 415,
+    "delivery": 0,
+    "rating": 4.1,
+    "reviews": 704
+   },
+   "b": {
+    "price": 485,
+    "delivery": 0,
+    "rating": 4.7,
+    "reviews": 15
+   },
+   "control": false,
+   "expected": null,
+   "tier": 2,
+   "repeat_of": null
+  },
+  "P045": {
+   "set": 5,
+   "type": "stars",
+   "a": {
+    "price": 80,
+    "delivery": 40,
+    "rating": 4.4,
+    "reviews": 126
+   },
+   "b": {
+    "price": 105,
+    "delivery": 40,
+    "rating": 4.8,
+    "reviews": 999
+   },
+   "control": false,
+   "expected": null,
+   "tier": 1,
+   "repeat_of": null
+  },
+  "P046": {
+   "set": 5,
+   "type": "low",
+   "a": {
+    "price": 31,
+    "delivery": 40,
+    "rating": 2.7,
+    "reviews": 197
+   },
+   "b": {
+    "price": 48,
+    "delivery": 40,
+    "rating": 3.1,
+    "reviews": 586
+   },
+   "control": false,
+   "expected": null,
+   "tier": 0,
+   "repeat_of": null
+  },
+  "P047": {
+   "set": 5,
+   "type": "control",
+   "a": {
+    "price": 460,
+    "delivery": 0,
+    "rating": 4.2,
+    "reviews": 370
+   },
+   "b": {
+    "price": 700,
+    "delivery": 0,
+    "rating": 4.2,
+    "reviews": 370
+   },
+   "control": true,
+   "expected": "a",
+   "tier": null,
+   "repeat_of": null
+  },
+  "P048": {
+   "set": 5,
+   "type": "stars",
+   "a": {
+    "price": 825,
+    "delivery": 0,
+    "rating": 3.1,
+    "reviews": 6868
+   },
+   "b": {
+    "price": 1275,
+    "delivery": 0,
+    "rating": 3.7,
+    "reviews": 7827
+   },
+   "control": false,
+   "expected": null,
+   "tier": 3,
+   "repeat_of": null
+  },
+  "P049": {
+   "set": 5,
+   "type": "stars",
+   "a": {
+    "price": 78,
+    "delivery": 0,
+    "rating": 3.4,
+    "reviews": 4370
+   },
+   "b": {
+    "price": 45,
+    "delivery": 20,
+    "rating": 2.7,
+    "reviews": 103
+   },
+   "control": false,
+   "expected": null,
+   "tier": 0,
+   "repeat_of": "P043"
+  },
+  "P050": {
+   "set": 5,
+   "type": "stars",
+   "a": {
+    "price": 7600,
+    "delivery": 0,
+    "rating": 2.9,
+    "reviews": 2905
+   },
+   "b": {
+    "price": 9100,
+    "delivery": 0,
+    "rating": 3.8,
+    "reviews": 436
+   },
+   "control": false,
+   "expected": null,
+   "tier": 5,
+   "repeat_of": null
+  },
+  "P051": {
+   "set": 6,
+   "type": "stars",
+   "a": {
+    "price": 86,
+    "delivery": 0,
+    "rating": 4.3,
+    "reviews": 6656
+   },
+   "b": {
+    "price": 74,
+    "delivery": 0,
+    "rating": 3.5,
+    "reviews": 498
+   },
+   "control": false,
+   "expected": null,
+   "tier": 0,
+   "repeat_of": null
+  },
+  "P052": {
+   "set": 6,
+   "type": "low",
+   "a": {
+    "price": 1025,
+    "delivery": 0,
+    "rating": 2.5,
+    "reviews": 523
+   },
+   "b": {
+    "price": 1225,
+    "delivery": 0,
+    "rating": 3.2,
+    "reviews": 590
+   },
+   "control": false,
+   "expected": null,
+   "tier": 3,
+   "repeat_of": null
+  },
+  "P053": {
+   "set": 6,
+   "type": "stars",
+   "a": {
+    "price": 9700,
+    "delivery": 0,
+    "rating": 3.4,
+    "reviews": 403
+   },
+   "b": {
+    "price": 8700,
+    "delivery": 0,
+    "rating": 3.0,
+    "reviews": 122
+   },
+   "control": false,
+   "expected": null,
+   "tier": 5,
+   "repeat_of": null
+  },
+  "P054": {
+   "set": 6,
+   "type": "stars",
+   "a": {
+    "price": 400,
+    "delivery": 0,
+    "rating": 3.9,
+    "reviews": 380
+   },
+   "b": {
+    "price": 605,
+    "delivery": 0,
+    "rating": 4.5,
+    "reviews": 225
+   },
+   "control": false,
+   "expected": null,
+   "tier": 2,
+   "repeat_of": null
+  },
+  "P055": {
+   "set": 6,
+   "type": "reviews",
+   "a": {
+    "price": 60,
+    "delivery": 0,
+    "rating": 4.2,
+    "reviews": 2625
+   },
+   "b": {
+    "price": 76,
+    "delivery": 0,
+    "rating": 4.6,
+    "reviews": 33
+   },
+   "control": false,
+   "expected": null,
+   "tier": 0,
+   "repeat_of": null
+  },
+  "P056": {
+   "set": 6,
+   "type": "reviews",
+   "a": {
+    "price": 120,
+    "delivery": 40,
+    "rating": 4.1,
+    "reviews": 308
+   },
+   "b": {
+    "price": 155,
+    "delivery": 40,
+    "rating": 4.3,
+    "reviews": 26
+   },
+   "control": false,
+   "expected": null,
+   "tier": 1,
+   "repeat_of": null
+  },
+  "P057": {
+   "set": 6,
+   "type": "unrated",
+   "a": {
+    "price": 2000,
+    "delivery": 0,
+    "rating": null,
+    "reviews": 0
+   },
+   "b": {
+    "price": 3075,
+    "delivery": 0,
+    "rating": 4.6,
+    "reviews": 7975
+   },
+   "control": false,
+   "expected": null,
+   "tier": 4,
+   "repeat_of": null
+  },
+  "P058": {
+   "set": 6,
+   "type": "stars",
+   "a": {
+    "price": 10300,
+    "delivery": 0,
+    "rating": 3.9,
+    "reviews": 1198
+   },
+   "b": {
+    "price": 14000,
+    "delivery": 0,
+    "rating": 4.4,
+    "reviews": 2380
+   },
+   "control": false,
+   "expected": null,
+   "tier": 5,
+   "repeat_of": null
+  },
+  "P059": {
+   "set": 6,
+   "type": "control",
+   "a": {
+    "price": 17400,
+    "delivery": 0,
+    "rating": 3.3,
+    "reviews": 94
+   },
+   "b": {
+    "price": 12700,
+    "delivery": 0,
+    "rating": 4.1,
+    "reviews": 1402
+   },
+   "control": true,
+   "expected": "b",
+   "tier": null,
+   "repeat_of": null
+  },
+  "P060": {
+   "set": 6,
+   "type": "stars",
+   "a": {
+    "price": 8700,
+    "delivery": 0,
+    "rating": 3.0,
+    "reviews": 122
+   },
+   "b": {
+    "price": 9700,
+    "delivery": 0,
+    "rating": 3.4,
+    "reviews": 403
+   },
+   "control": false,
+   "expected": null,
+   "tier": 5,
+   "repeat_of": "P053"
+  },
+  "P061": {
+   "set": 7,
+   "type": "unrated",
+   "a": {
+    "price": 100,
+    "delivery": 40,
+    "rating": 4.3,
+    "reviews": 5628
+   },
+   "b": {
+    "price": 73,
+    "delivery": 40,
+    "rating": null,
+    "reviews": 0
+   },
+   "control": false,
+   "expected": null,
+   "tier": 0,
+   "repeat_of": null
+  },
+  "P062": {
+   "set": 7,
+   "type": "reviews",
+   "a": {
+    "price": 3500,
+    "delivery": 0,
+    "rating": 4.7,
+    "reviews": 35
+   },
+   "b": {
+    "price": 3100,
+    "delivery": 0,
+    "rating": 4.3,
+    "reviews": 426
+   },
+   "control": false,
+   "expected": null,
+   "tier": 4,
+   "repeat_of": null
+  },
+  "P063": {
+   "set": 7,
+   "type": "stars",
+   "a": {
+    "price": 140,
+    "delivery": 40,
+    "rating": 4.5,
+    "reviews": 381
+   },
+   "b": {
+    "price": 90,
+    "delivery": 40,
+    "rating": 3.7,
+    "reviews": 212
+   },
+   "control": false,
+   "expected": null,
+   "tier": 1,
+   "repeat_of": null
+  },
+  "P064": {
+   "set": 7,
+   "type": "reviews",
+   "a": {
+    "price": 8600,
+    "delivery": 0,
+    "rating": 4.5,
+    "reviews": 23
+   },
+   "b": {
+    "price": 6700,
+    "delivery": 0,
+    "rating": 3.9,
+    "reviews": 1725
+   },
+   "control": false,
+   "expected": null,
+   "tier": 5,
+   "repeat_of": null
+  },
+  "P065": {
+   "set": 7,
+   "type": "stars",
+   "a": {
+    "price": 900,
+    "delivery": 0,
+    "rating": 3.8,
+    "reviews": 7335
+   },
+   "b": {
+    "price": 825,
+    "delivery": 0,
+    "rating": 3.2,
+    "reviews": 269
+   },
+   "control": false,
+   "expected": null,
+   "tier": 2,
+   "repeat_of": null
+  },
+  "P066": {
+   "set": 7,
+   "type": "unrated",
+   "a": {
+    "price": 73,
+    "delivery": 40,
+    "rating": null,
+    "reviews": 0
+   },
+   "b": {
+    "price": 100,
+    "delivery": 40,
+    "rating": 4.3,
+    "reviews": 5628
+   },
+   "control": false,
+   "expected": null,
+   "tier": 0,
+   "repeat_of": "P061"
+  },
+  "P067": {
+   "set": 7,
+   "type": "stars",
+   "a": {
+    "price": 40,
+    "delivery": 20,
+    "rating": 3.6,
+    "reviews": 303
+   },
+   "b": {
+    "price": 48,
+    "delivery": 20,
+    "rating": 4.4,
+    "reviews": 183
+   },
+   "control": false,
+   "expected": null,
+   "tier": 0,
+   "repeat_of": null
+  },
+  "P068": {
+   "set": 7,
+   "type": "stars",
+   "a": {
+    "price": 7900,
+    "delivery": 0,
+    "rating": 4.1,
+    "reviews": 2978
+   },
+   "b": {
+    "price": 9900,
+    "delivery": 0,
+    "rating": 4.8,
+    "reviews": 3536
+   },
+   "control": false,
+   "expected": null,
+   "tier": 5,
+   "repeat_of": null
+  },
+  "P069": {
+   "set": 7,
+   "type": "low",
+   "a": {
+    "price": 1325,
+    "delivery": 0,
+    "rating": 2.8,
+    "reviews": 170
+   },
+   "b": {
+    "price": 1100,
+    "delivery": 0,
+    "rating": 2.3,
+    "reviews": 151
+   },
+   "control": false,
+   "expected": null,
+   "tier": 3,
+   "repeat_of": null
+  },
+  "P070": {
+   "set": 7,
+   "type": "control",
+   "a": {
+    "price": 44,
+    "delivery": 0,
+    "rating": 4.0,
+    "reviews": 627
+   },
+   "b": {
+    "price": 33,
+    "delivery": 0,
+    "rating": 4.0,
+    "reviews": 627
+   },
+   "control": true,
+   "expected": "b",
+   "tier": null,
+   "repeat_of": null
+  },
+  "P071": {
+   "set": 8,
+   "type": "unrated",
+   "a": {
+    "price": 70,
+    "delivery": 40,
+    "rating": null,
+    "reviews": 0
+   },
+   "b": {
+    "price": 81,
+    "delivery": 40,
+    "rating": 3.9,
+    "reviews": 7503
+   },
+   "control": false,
+   "expected": null,
+   "tier": 0,
+   "repeat_of": null
+  },
+  "P072": {
+   "set": 8,
+   "type": "control",
+   "a": {
+    "price": 4575,
+    "delivery": 0,
+    "rating": 3.5,
+    "reviews": 1127
+   },
+   "b": {
+    "price": 3125,
+    "delivery": 0,
+    "rating": 4.6,
+    "reviews": 4415
+   },
+   "control": true,
+   "expected": "b",
+   "tier": null,
+   "repeat_of": null
+  },
+  "P073": {
+   "set": 8,
+   "type": "stars",
+   "a": {
+    "price": 9000,
+    "delivery": 0,
+    "rating": 3.9,
+    "reviews": 937
+   },
+   "b": {
+    "price": 10300,
+    "delivery": 0,
+    "rating": 4.4,
+    "reviews": 207
+   },
+   "control": false,
+   "expected": null,
+   "tier": 5,
+   "repeat_of": null
+  },
+  "P074": {
+   "set": 8,
+   "type": "reviews",
+   "a": {
+    "price": 2450,
+    "delivery": 0,
+    "rating": 4.4,
+    "reviews": 3342
+   },
+   "b": {
+    "price": 2775,
+    "delivery": 0,
+    "rating": 4.6,
+    "reviews": 39
+   },
+   "control": false,
+   "expected": null,
+   "tier": 3,
+   "repeat_of": null
+  },
+  "P075": {
+   "set": 8,
+   "type": "stars",
+   "a": {
+    "price": 4400,
+    "delivery": 0,
+    "rating": 4.4,
+    "reviews": 438
+   },
+   "b": {
+    "price": 2925,
+    "delivery": 0,
+    "rating": 4.0,
+    "reviews": 2623
+   },
+   "control": false,
+   "expected": null,
+   "tier": 4,
+   "repeat_of": null
+  },
+  "P076": {
+   "set": 8,
+   "type": "reviews",
+   "a": {
+    "price": 78,
+    "delivery": 20,
+    "rating": 4.2,
+    "reviews": 2037
+   },
+   "b": {
+    "price": 66,
+    "delivery": 20,
+    "rating": 5.0,
+    "reviews": 27
+   },
+   "control": false,
+   "expected": null,
+   "tier": 0,
+   "repeat_of": null
+  },
+  "P077": {
+   "set": 8,
+   "type": "stars",
+   "a": {
+    "price": 170,
+    "delivery": 0,
+    "rating": 4.1,
+    "reviews": 4591
+   },
+   "b": {
+    "price": 130,
+    "delivery": 0,
+    "rating": 3.5,
+    "reviews": 804
+   },
+   "control": false,
+   "expected": null,
+   "tier": 1,
+   "repeat_of": null
+  },
+  "P078": {
+   "set": 8,
+   "type": "stars",
+   "a": {
+    "price": 3725,
+    "delivery": 0,
+    "rating": 3.6,
+    "reviews": 5259
+   },
+   "b": {
+    "price": 6700,
+    "delivery": 0,
+    "rating": 4.3,
+    "reviews": 1537
+   },
+   "control": false,
+   "expected": null,
+   "tier": 5,
+   "repeat_of": null
+  },
+  "P079": {
+   "set": 8,
+   "type": "reviews",
+   "a": {
+    "price": 2775,
+    "delivery": 0,
+    "rating": 4.6,
+    "reviews": 39
+   },
+   "b": {
+    "price": 2450,
+    "delivery": 0,
+    "rating": 4.4,
+    "reviews": 3342
+   },
+   "control": false,
+   "expected": null,
+   "tier": 3,
+   "repeat_of": "P074"
+  },
+  "P080": {
+   "set": 8,
+   "type": "low",
+   "a": {
+    "price": 385,
+    "delivery": 0,
+    "rating": 2.7,
+    "reviews": 4033
+   },
+   "b": {
+    "price": 280,
+    "delivery": 40,
+    "rating": 2.3,
+    "reviews": 111
+   },
+   "control": false,
+   "expected": null,
+   "tier": 2,
+   "repeat_of": null
+  }
+ },
+ "sets": [
+  {
+   "set": 1,
+   "questions": [
+    "P001",
+    "P002",
+    "P003",
+    "P004",
+    "P005",
+    "P006",
+    "P007",
+    "P008",
+    "P009",
+    "P010"
+   ]
+  },
+  {
+   "set": 2,
+   "questions": [
+    "P011",
+    "P012",
+    "P013",
+    "P014",
+    "P015",
+    "P016",
+    "P017",
+    "P018",
+    "P019",
+    "P020"
+   ]
+  },
+  {
+   "set": 3,
+   "questions": [
+    "P021",
+    "P022",
+    "P023",
+    "P024",
+    "P025",
+    "P026",
+    "P027",
+    "P028",
+    "P029",
+    "P030"
+   ]
+  },
+  {
+   "set": 4,
+   "questions": [
+    "P031",
+    "P032",
+    "P033",
+    "P034",
+    "P035",
+    "P036",
+    "P037",
+    "P038",
+    "P039",
+    "P040"
+   ]
+  },
+  {
+   "set": 5,
+   "questions": [
+    "P041",
+    "P042",
+    "P043",
+    "P044",
+    "P045",
+    "P046",
+    "P047",
+    "P048",
+    "P049",
+    "P050"
+   ]
+  },
+  {
+   "set": 6,
+   "questions": [
+    "P051",
+    "P052",
+    "P053",
+    "P054",
+    "P055",
+    "P056",
+    "P057",
+    "P058",
+    "P059",
+    "P060"
+   ]
+  },
+  {
+   "set": 7,
+   "questions": [
+    "P061",
+    "P062",
+    "P063",
+    "P064",
+    "P065",
+    "P066",
+    "P067",
+    "P068",
+    "P069",
+    "P070"
+   ]
+  },
+  {
+   "set": 8,
+   "questions": [
+    "P071",
+    "P072",
+    "P073",
+    "P074",
+    "P075",
+    "P076",
+    "P077",
+    "P078",
+    "P079",
+    "P080"
+   ]
+  }
+ ]
+}

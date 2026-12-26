@@ -1,0 +1,107 @@
+{
+ "questions": [
+  {
+   "id": "Q01",
+   "kind": "habit",
+   "title": "Q01 · When you shop online, what usually decides what you buy?",
+   "help": "Pick the closest one.",
+   "choices": [
+    "Mostly the lowest price",
+    "Mostly the highest rating",
+    "A balance of price and rating",
+    "Mostly brand or habit"
+   ]
+  },
+  {
+   "id": "Q02",
+   "kind": "topfactor",
+   "title": "Q02 · For each price range: when you choose between products, what matters MOST to you?",
+   "help": "Pick one for each row.",
+   "choices": [],
+   "rows": [
+    "Under ₹100",
+    "₹100 to ₹1,000",
+    "₹1,000 to ₹5,000",
+    "Above ₹5,000"
+   ],
+   "columns": [
+    "Price",
+    "Star rating",
+    "Number of reviews",
+    "Something else (brand, delivery...)"
+   ]
+  },
+  {
+   "id": "Q03",
+   "kind": "floorgrid",
+   "title": "Q03 · For each price range: what is the LOWEST star rating you would still be willing to buy?",
+   "help": "Assume the product has plenty of reviews and is the cheapest one. Below which rating would you skip it?",
+   "choices": [],
+   "rows": [
+    "Under ₹100",
+    "₹100 to ₹1,000",
+    "₹1,000 to ₹5,000",
+    "Above ₹5,000"
+   ],
+   "spans": [
+    [
+     30,
+     100
+    ],
+    [
+     100,
+     1000
+    ],
+    [
+     1000,
+     5000
+    ],
+    [
+     5000,
+     15000
+    ]
+   ],
+   "columns": [
+    "1.5 or lower",
+    "2.0",
+    "2.5",
+    "3.0",
+    "3.5",
+    "4.0",
+    "4.5 or higher"
+   ]
+  },
+  {
+   "id": "Q04",
+   "kind": "reviewcount",
+   "title": "Q04 · How many reviews does a product need before you trust its star rating?",
+   "help": "Pick the closest one, or choose Other to type a number.",
+   "choices": [
+    "5 or fewer",
+    "10",
+    "25",
+    "50",
+    "100",
+    "250",
+    "500",
+    "1,000 or more",
+    "I don't look at the number of reviews"
+   ]
+  },
+  {
+   "id": "Q05",
+   "kind": "comment",
+   "title": "Q05 · Think of the last thing you bought online for more than ₹1,000. What made you pick that one over the others? (optional)",
+   "help": "Anything: the price, the reviews, the brand, a friend's advice, how it looked.",
+   "choices": []
+  },
+  {
+   "id": "Q06",
+   "kind": "comment",
+   "title": "Q06 · Is there anything else that decides what you buy that these questions missed? (optional)",
+   "help": "Delivery time, return policy, seller, packaging, a sale...",
+   "choices": []
+  }
+ ],
+ "anchor_rating": 4.5
+}

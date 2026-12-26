@@ -1,0 +1,20 @@
+{
+ "features": [
+  "price ratio",
+  "star gap",
+  "star gap x price",
+  "review volume",
+  "no rating",
+  "below 3 stars"
+ ],
+ "weights": [
+  -0.64702966045491,
+  0.6417878964384623,
+  -0.34254988480411686,
+  0.2015925717335204,
+  -0.6499475108089415,
+  -0.19174427669582894
+ ],
+ "trained_on_answers": 160,
+ "no_intercept": true
+}

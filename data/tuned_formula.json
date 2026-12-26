@@ -1,0 +1,49 @@
+{
+ "params": {
+  "M": 80,
+  "K_MIN": 5.0,
+  "K_MAX": 5.0,
+  "UNRATED_OFFSET": -1.5
+ },
+ "temperature": 5,
+ "grid": {
+  "M": [
+   10,
+   20,
+   30,
+   50,
+   80,
+   150
+  ],
+  "K_MIN": [
+   0.5,
+   1.0,
+   2.0,
+   3.0,
+   4.0,
+   5.0,
+   6.0
+  ],
+  "K_MAX": [
+   1.0,
+   2.0,
+   3.0,
+   4.0,
+   5.0,
+   6.0,
+   8.0
+  ],
+  "UNRATED_OFFSET": [
+   -1.5,
+   -1.25,
+   -1.0,
+   -0.75,
+   -0.5,
+   -0.25,
+   0.0
+  ]
+ },
+ "trained_on_answers": 160,
+ "trained_on_people": 21,
+ "note": "fitted on the first survey batch only; see tools/tune_formula.py"
+}
