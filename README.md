@@ -1,5 +1,5 @@
 # price-compare
-
+**Try it online:** https://price-compare-kwi5sbuxfcku3fhw86wsbx.streamlit.app/
 Compares grocery products on total cost (price + delivery) **and** ratings, to answer one question: how much more is a better rating worth paying for?
 
 I designed a ranking formula first, then used a survey both to test it and to refit four of its constants, and compared both with a model learned directly from the answers.
