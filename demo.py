@@ -12,9 +12,11 @@ import re
 import sys
 from pathlib import Path
 
+
 ROOT = Path(__file__).resolve().parent
 sys.path[:0] = [str(ROOT / "src")]
 from quantity import parse_quantity  # noqa: E402
+from categories import load_taxonomy, search_with_categories  # noqa: E402
 from scoring import PER_UNIT, RANKERS, catalogue_average, rank_items  # noqa: E402
 
 DATA_PATH = ROOT / "data" / "products.json"
@@ -25,9 +27,9 @@ def words(text):
 
 
 def search(items, query):
-    """Items whose title contains every word of the query (whole words only)."""
-    wanted = words(query)
-    return [it for it in items if wanted and wanted <= words(it["title"])]
+    """In-stock items with every query word. Items from another category than the query's
+    come back as tier 1 ("Related item") and are ranked below the matching ones."""
+    return search_with_categories(query, items, load_taxonomy())
 
 
 def main():
@@ -66,10 +68,9 @@ def main():
         else:
             score = f"{r['sort_value']:.2f}"
         rating = r.get("rating") or "-"
-        flag = r["label"] or r["note"] or ""
+        flag = r["label"] or r["note"] or r.get("relevance_note") or ""
         print(f"{i:<3}{r['title'][:35]:<36}{r['store']:<9}{r['price']:>6}{r['delivery_fee_used']:>6}"
               f"{rating:>8}{r.get('review_count') or 0:>9}{score:>13}  {flag}")
-
     better = "higher" if args.ranker == "learned" else "lower"
     print(f"\nIn the last column, {better} is better.")
     if len(found) > len(in_stock):

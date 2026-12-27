@@ -9,7 +9,8 @@ import json
 
 import streamlit as st
 
-from demo import DATA_PATH, search  # noqa: E402   (demo.py also adds src/ to the path)
+from demo import DATA_PATH, search 
+from categories import categorize, load_taxonomy  # noqa: E402 # noqa: E402   (demo.py also adds src/ to the path)
 from quantity import parse_quantity  # noqa: E402
 from scoring import PER_UNIT, RANKERS, catalogue_average, rank_items  # noqa: E402
 
@@ -64,7 +65,7 @@ def show(items, ranker, per_unit, average):
         table.append({"Rank": i, "Product": r["title"], "Price": r["price"],
                       "Delivery": r["delivery_fee_used"], "Rating": r.get("rating"),
                       "Reviews": r.get("review_count") or 0, heading: score,
-                      "Note": r["label"] or r["note"] or ""})
+                                            "Note": r["label"] or r["note"] or r.get("relevance_note") or ""})
 
     st.success(f"Top pick: {ranked[0]['title']}")
     st.dataframe(table, hide_index=True)
@@ -110,6 +111,11 @@ def main():
         )
         items = typed_items(rows)
         if items:
+            kinds = {categorize(it["title"], load_taxonomy()) for it in items} - {None}
+            if len(kinds) > 1:
+                st.warning("These look like different kinds of products ("
+                           + ", ".join(sorted(kinds))
+                           + "). They are ranked together anyway, so the order may not mean much.")
             show(items, ranker, per_unit, average)
         else:
             st.info("Enter at least one product with a name and a price.")
