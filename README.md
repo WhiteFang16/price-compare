@@ -73,7 +73,7 @@ How often each method guessed what a person chose. The tuned and learned version
 - The second group came through SurveySwap. A problem with the copied form let people continue into extra sets, so the table counts only each person's first set. I made this choice after seeing the problem. Counting every answer (8 people, 381 answers) gives 42.8% / 57.7% / 66.9% / 43.3%.
 
 ## Limits
-
+In the "Enter your own" tab, products are ranked together even if they are different kinds (for example milk and milk biscuits). The app shows a warning when the names look like different categories, but it does not separate them. Search on the sample data does separate them: items from other categories appear lower, labelled "Related item".
 - **Small survey.** These results do not describe shoppers in general.
 - **Hard questions on purpose.** Pairs were chosen to be near-ties for the original formula, so its score here understates how it does on ordinary product lists.
 - **New people, mostly familiar questions.** The second and third groups answered the same 80 pairs used by the first.
